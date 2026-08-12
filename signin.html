@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - Rymec AI Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <style>
+    .auth-wrap{max-width:520px;margin:40px auto;background:#fff;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,.08);padding:24px}
+    .auth-title{font-size:22px;font-weight:700;color:#2D3748;margin-bottom:16px}
+    .grid{display:grid;gap:12px}
+    label{font-size:13px;color:#374151}
+    input{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px}
+    .btn{width:100%;padding:11px 14px;border:none;border-radius:10px;background:#007bff;color:#fff;font-weight:700;cursor:pointer}
+    .btn:hover{background:#0056b3}
+    .link{margin-top:12px;text-align:center;font-size:14px}
+    .link a{color:#007bff;text-decoration:none}
+    .remember{display:flex;align-items:center;gap:10px;font-size:14px;color:#374151}
+  </style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-title">Welcome back</div>
+    <form method="POST" action="/signin" class="grid">
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+      </div>
+
+      <div class="remember">
+        <input id="remember" name="remember" type="checkbox" />
+        <label for="remember" style="margin:0;">Remember me</label>
+      </div>
+
+      <button class="btn" type="submit">Sign In</button>
+      <div class="link">New here? <a href="/signup">Sign Up</a></div>
+    </form>
+  </div>
+</body>
+</html>
+

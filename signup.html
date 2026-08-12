@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - Rymec AI Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <style>
+    .auth-wrap{max-width:520px;margin:40px auto;background:#fff;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,.08);padding:24px}
+    .auth-title{font-size:22px;font-weight:700;color:#2D3748;margin-bottom:16px}
+    .grid{display:grid;gap:12px}
+    label{font-size:13px;color:#374151}
+    input{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px}
+    .row{display:flex;gap:12px}
+    .row>div{flex:1}
+    .btn{width:100%;padding:11px 14px;border:none;border-radius:10px;background:#007bff;color:#fff;font-weight:700;cursor:pointer}
+    .btn:hover{background:#0056b3}
+    .link{margin-top:12px;text-align:center;font-size:14px}
+    .link a{color:#007bff;text-decoration:none}
+    .err{background:#fff0f0;border:1px solid #fecaca;color:#b91c1c;padding:10px 12px;border-radius:10px;display:none}
+  </style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-title">Create your account</div>
+    <form method="POST" action="/signup" class="grid" id="signup-form">
+      <div>
+        <label for="full_name">Full Name</label>
+        <input id="full_name" name="full_name" type="text" required minlength="2" />
+      </div>
+      <div>
+        <label for="usn">USN (optional)</label>
+        <input id="usn" name="usn" type="text" />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+      </div>
+      <div>
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" type="tel" required placeholder="e.g. 9876543210" />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required minlength="8" />
+      </div>
+      <div>
+        <label for="confirm_password">Confirm Password</label>
+        <input id="confirm_password" name="confirm_password" type="password" required minlength="8" />
+      </div>
+      <button class="btn" type="submit">Sign Up</button>
+      <div class="link">Already have an account? <a href="/signin">Sign In</a></div>
+    </form>
+  </div>
+
+  <script>
+    // Optional: display friendly error if server aborts.
+    // (Flask abort(400, msg) will show default page unless you add error handlers.)
+  </script>
+</body>
+</html>
+
